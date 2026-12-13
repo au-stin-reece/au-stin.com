@@ -28,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
@@ -40,37 +41,55 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="name" href="/">Austin Reece</a>
       <nav><a href="/writing/">Writing</a></nav>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
   </body>
 </html>
 
 <style is:global>
+  @font-face {
+    font-family: 'Geist';
+    src: url('/fonts/Geist-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
-    --bg: #fbfaf7;
-    --text: #1d1c1a;
-    --muted: #6b6862;
-    --rule: #e4e1da;
-    --link: #1d1c1a;
-    --link-line: #b9b4aa;
-    --serif: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Sitka Text', Cambria, Georgia, serif;
-    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --bg: #ffffff;
+    --bg-subtle: #fafafa;
+    --text: #171717;
+    --muted: #4d4d4d;
+    --rule: #eaeaea;
+    --link-line: #a8a8a8;
+    --focus: #006bff;
+    --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #161615;
-      --text: #e8e6e1;
-      --muted: #9a968e;
-      --rule: #2e2d2a;
-      --link: #e8e6e1;
-      --link-line: #5e5b55;
+      --bg: #000000;
+      --bg-subtle: #0a0a0a;
+      --text: #ededed;
+      --muted: #a1a1a1;
+      --rule: #2e2e2e;
+      --link-line: #878787;
+      --focus: #52a8ff;
     }
   }
 
@@ -82,27 +101,58 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   html {
     -webkit-text-size-adjust: 100%;
+    background: var(--bg);
   }
 
   body {
     margin: 0 auto;
-    max-width: 65ch;
-    padding: 3.5rem 1.25rem 6rem;
+    max-width: calc(480px + 48px);
+    padding: 64px 24px 96px;
     background: var(--bg);
     color: var(--text);
-    font: 1.125rem/1.65 var(--serif);
-    text-rendering: optimizeLegibility;
+    font: 400 16px/24px var(--sans);
+    -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 32px 16px 64px;
+    }
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    top: 16px;
   }
 
   header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 3.5rem;
-    font-family: var(--sans);
-    font-size: 0.95rem;
+    gap: 16px;
+    margin-bottom: 64px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  @media (max-width: 480px) {
+    header {
+      margin-bottom: 48px;
+    }
   }
 
   header a {
@@ -110,7 +160,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   header .name {
-    font-weight: 600;
+    font-weight: 500;
   }
 
   header nav a {
@@ -122,48 +172,70 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   a {
-    color: var(--link);
+    color: inherit;
     text-decoration: underline;
     text-decoration-color: var(--link-line);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 3px;
   }
 
   a:hover {
     text-decoration-color: currentColor;
   }
 
+  a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
   h1,
   h2,
   h3 {
-    line-height: 1.25;
-    font-weight: 600;
+    font-weight: 450;
   }
 
   h1 {
-    font-size: 1.75rem;
-    margin: 0 0 0.5rem;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.04em;
+    margin: 0 0 24px;
+  }
+
+  h1:has(+ .meta) {
+    margin-bottom: 8px;
   }
 
   h2 {
-    font-size: 1.25rem;
-    margin: 2.5rem 0 0.75rem;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.04em;
+    margin: 48px 0 16px;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 26px;
+    letter-spacing: -0.02em;
+    margin: 32px 0 12px;
   }
 
   section > h2 {
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 3.5rem 0 1rem;
+    font-size: 20px;
+    line-height: 26px;
+    letter-spacing: -0.02em;
+    margin: 64px 0 24px;
   }
 
   p,
   ul,
   ol {
-    margin: 0 0 1.25rem;
+    margin: 0 0 16px;
+  }
+
+  .lede {
+    font-size: 18px;
+    line-height: 28px;
   }
 
   img {
@@ -174,13 +246,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   hr {
     border: 0;
     border-top: 1px solid var(--rule);
-    margin: 2.5rem 0;
+    margin: 48px 0;
   }
 
   blockquote {
-    margin: 0 0 1.25rem;
-    padding-left: 1rem;
-    border-left: 2px solid var(--rule);
+    margin: 0 0 16px;
+    padding-left: 16px;
+    border-left: 1px solid var(--rule);
     color: var(--muted);
   }
 
@@ -191,11 +263,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   pre {
     overflow-x: auto;
-    padding: 1rem;
+    margin: 0 0 16px;
+    padding: 16px;
+    background: var(--bg-subtle);
     border: 1px solid var(--rule);
-    border-radius: 4px;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  pre code {
+    font-size: inherit;
   }
 
   .sr-only {
@@ -208,21 +286,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   .meta {
-    font-family: var(--sans);
-    font-size: 0.875rem;
+    font-size: 14px;
+    line-height: 20px;
     color: var(--muted);
+  }
+
+  h1 + .meta {
+    margin-bottom: 32px;
   }
 
   .list {
     list-style: none;
     padding: 0;
+    margin: 0;
   }
 
-  .list li {
-    margin-bottom: 1.25rem;
+  .list li + li {
+    margin-top: 24px;
+  }
+
+  .list a {
+    font-weight: 500;
   }
 
   .list p {
-    margin: 0.15rem 0 0;
+    margin: 4px 0 0;
+    color: var(--muted);
   }
 </style>
