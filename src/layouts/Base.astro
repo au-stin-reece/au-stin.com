@@ -3,6 +3,7 @@ interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
 const SITE_NAME = 'Austin Reece';
@@ -10,6 +11,7 @@ const {
   title,
   description = 'Austin Reece is VP of Product at Gladly, based in Seattle.',
   type = 'website',
+  noindex = false,
 } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -22,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <meta name="color-scheme" content="light dark" />
@@ -30,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content={type} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@au_stin" />
@@ -90,6 +92,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     color: var(--text);
     font: 1.125rem/1.65 var(--serif);
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
   }
 
   header {
@@ -193,6 +196,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     border-radius: 4px;
     font-size: 0.875rem;
     line-height: 1.5;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .meta {
