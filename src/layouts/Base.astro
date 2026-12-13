@@ -6,10 +6,10 @@ interface Props {
   noindex?: boolean;
 }
 
-const SITE_NAME = 'Austin Reece';
+const SITE_NAME = 'austin reece';
 const {
   title,
-  description = 'Austin Reece is VP of Product at Gladly, based in Seattle.',
+  description = 'austin reece is vp of product at gladly, based in seattle.',
   type = 'website',
   noindex = false,
 } = Astro.props;
@@ -41,10 +41,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">skip to content</a>
     <header>
-      <a class="name" href="/">Austin Reece</a>
-      <nav><a href="/writing/">Writing</a></nav>
+      <a class="name" href="/" aria-label="austin reece">austin_reece</a>
+      <nav><a href="/writing/"><span class="mark" aria-hidden="true">[</span>writing<span class="mark" aria-hidden="true">]</span></a></nav>
     </header>
     <main id="main">
       <slot />
@@ -159,6 +159,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     text-decoration: none;
   }
 
+  header .name,
+  header nav {
+    font-family: var(--mono);
+  }
+
   header .name {
     font-weight: 500;
   }
@@ -221,10 +226,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   section > h2 {
-    font-size: 20px;
-    line-height: 26px;
-    letter-spacing: -0.02em;
+    font: 400 14px/20px var(--mono);
+    letter-spacing: 0;
+    color: var(--muted);
     margin: 64px 0 24px;
+  }
+
+  .mark {
+    font-family: var(--mono);
   }
 
   p,

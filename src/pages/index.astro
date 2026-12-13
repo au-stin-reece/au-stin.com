@@ -8,17 +8,17 @@ const posts = await getPosts();
 ---
 
 <Base>
-  <h1 class="sr-only">Austin Reece</h1>
+  <h1 class="sr-only">austin reece</h1>
   <p class="lede">
-    I’m Austin Reece, VP of Product at Gladly. I live in Seattle. This is where I keep my writing
+    i’m austin reece, vp of product at gladly. i live in seattle. this is where i keep my writing
     and a few side projects.
   </p>
   <p class="meta">
-    <a href="https://x.com/au_stin">@au_stin</a> · <a href="https://github.com/au-stin-reece">GitHub</a>
+    <a href="https://x.com/au_stin">@au_stin</a> · <a href="https://github.com/au-stin-reece">github</a>
   </p>
 
   <section>
-    <h2>Projects</h2>
+    <h2><span class="mark" aria-hidden="true">[</span>projects<span class="mark" aria-hidden="true">]</span></h2>
     <ul class="list">
       {
         projects.map((project) => (
@@ -32,7 +32,7 @@ const posts = await getPosts();
   </section>
 
   <section>
-    <h2>Writing</h2>
+    <h2><span class="mark" aria-hidden="true">[</span>writing<span class="mark" aria-hidden="true">]</span></h2>
     <PostList posts={posts} />
   </section>
 </Base>
