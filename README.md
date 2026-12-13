@@ -1,6 +1,6 @@
 # au-stin.com
 
-Austin Reece's personal site. Static [Astro](https://astro.build), no client JavaScript.
+au_stin's personal site (au-stin.com). Static [Astro](https://astro.build), no client JavaScript.
 
 ## Run locally
 

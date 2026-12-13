@@ -5,8 +5,8 @@ import { getPosts } from '../lib/posts';
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: 'austin reece',
-    description: 'writing by austin reece.',
+    title: 'au_stin',
+    description: 'leading product @ gladly, prev- stripe, qualtrics (acq.), route. macro optimist. opposing views encouraged.',
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

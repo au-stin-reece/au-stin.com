@@ -6,10 +6,10 @@ interface Props {
   noindex?: boolean;
 }
 
-const SITE_NAME = 'austin reece';
+const SITE_NAME = 'au_stin';
 const {
   title,
-  description = 'austin reece is vp of product at gladly, based in seattle.',
+  description = 'leading product @ gladly, prev- stripe, qualtrics (acq.), route. macro optimist. opposing views encouraged.',
   type = 'website',
   noindex = false,
 } = Astro.props;
@@ -43,8 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip" href="#main">skip to content</a>
     <header>
-      <a class="name" href="/" aria-label="austin reece">austin_reece</a>
-      <nav><a href="/writing/"><span class="mark" aria-hidden="true">[</span>writing<span class="mark" aria-hidden="true">]</span></a></nav>
+      <a class="name" href="/" aria-label="au_stin, home">au_stin</a>
     </header>
     <main id="main">
       <slot />
@@ -159,21 +158,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     text-decoration: none;
   }
 
-  header .name,
-  header nav {
-    font-family: var(--mono);
-  }
-
   header .name {
+    font-family: var(--mono);
     font-weight: 500;
-  }
-
-  header nav a {
-    color: var(--muted);
-  }
-
-  header nav a:hover {
-    color: var(--text);
   }
 
   a {
