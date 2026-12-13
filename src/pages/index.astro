@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { projects } from '../data/projects';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base>
+  <h1 class="sr-only">au_stin</h1>
+  <p class="lede">
+    leading product @ gladly, prev- stripe, qualtrics (acq.), route.<br />macro optimist. opposing views encouraged.
+  </p>
+  <p class="meta">
+    <a href="https://x.com/au_stin">@au_stin</a> · <a href="https://github.com/au-stin-reece">github</a>
+  </p>
+
+  <section>
+    <h2><span class="mark" aria-hidden="true">[</span>projects<span class="mark" aria-hidden="true">]</span></h2>
+    <ul class="list">
+      {
+        projects.map((project) => (
+          <li>
+            <a href={project.url}>{project.name}</a>
+            <p>{project.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="mark" aria-hidden="true">[</span>writing<span class="mark" aria-hidden="true">]</span></h2>
+    <PostList posts={posts} />
+  </section>
+</Base>
